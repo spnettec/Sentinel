@@ -14,8 +14,8 @@
     <packaging>jar</packaging>
 
     <properties>
-        <netty.version>4.2.19.Final</netty.version>
-        <httpclient5.version>5.6</httpclient5.version>
+        <netty.version>4.2.21.Final</netty.version>
+        <httpclient5.version>5.6.5</httpclient5.version>
     </properties>
 
     <dependencies>
