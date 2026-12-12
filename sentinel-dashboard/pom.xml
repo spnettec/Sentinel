@@ -19,6 +19,7 @@
         <spring.boot.version>${spring-boot.version}</spring.boot.version>
         <curator.version>5.9.0</curator.version>
         <log4j.version>2.26.1</log4j.version>
+        <slf4j-api.version>2.0.20</slf4j-api.version>
         <commons-lang3.version>3.20.0</commons-lang3.version>
         <httpclient5.version>5.6.5</httpclient5.version>
     </properties>
@@ -52,6 +53,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
             <version>${spring.boot.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j-api.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -127,6 +133,19 @@
 
     <build>
         <finalName>sentinel-dashboard</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.apache.maven.surefire</groupId>
+                        <artifactId>surefire-junit47</artifactId>
+                        <version>${maven.surefire.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+        </plugins>
         <pluginManagement>
             <plugins>
                 <plugin>
